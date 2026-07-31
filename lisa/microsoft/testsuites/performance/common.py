@@ -959,7 +959,7 @@ def perf_premium_datadisks(
 
 # Premium data-disk performance validation constants.
 # IO depths at or below this value cannot saturate the device and are ignored.
-PREMIUM_DATADISK_MIN_IODEPTH = 32
+PREMIUM_DATADISK_MIN_IODEPTH = 8
 # Every qualifying IO depth must reach at least this fraction of the rated max.
 PREMIUM_DATADISK_PASS_RATIO = 0.95
 # Block sizes at or above this value (in KiB) are bandwidth-bound rather than
@@ -1014,7 +1014,7 @@ def check_premium_datadisks_performance(
     """Validate premium data-disk random-read performance against the rated max.
 
     Rules:
-    - Only IO depths greater than 32 are considered; lower queue depths cannot
+    - Only IO depths greater than 8 are considered; lower queue depths cannot
       saturate the device.
     - For each qualifying IO depth, the random-read value is averaged across all
       iterations at that depth to get one value per depth.
@@ -1022,7 +1022,7 @@ def check_premium_datadisks_performance(
       4K (IOPS-bound) tests the rated maximum is ``UncachedDiskIOPS``; for 1024K
       (bandwidth-bound) tests it is ``UncachedDiskBytesPerSecond`` and the
       random-read IOPS are converted to bytes/sec using the block size.
-    - The VM passes when, at every IO depth above 32, the best observed value
+    - The VM passes when, at every IO depth above 8, the best observed value
       reaches at least 95% of the rated maximum.
     """
     environment = test_result.environment
